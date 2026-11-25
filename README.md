@@ -33,6 +33,7 @@ npm start
 | `/study-material` | Study material requests |
 | `/admissions` | Enquiry form (opens WhatsApp) |
 | `/contact` | Contact and map link |
+| `/e-sheet` | E-Sheet Maker for institutions |
 
 ## Changing information
 
@@ -48,6 +49,21 @@ Photo slots are listed in [`lib/images.ts`](lib/images.ts). Save an image in `pu
 with the matching name and it replaces the placeholder. Prompts for every image are in
 [`IMAGE-PROMPTS.md`](IMAGE-PROMPTS.md). In `npm run dev` each placeholder shows the file name it
 is waiting for.
+
+## E-Sheet Maker
+
+`/e-sheet` lets any school or academy make a practice answer book in the board E-Sheet
+pattern with its own name and logo. The PDF is built on the server by
+[`app/api/e-sheet/route.ts`](app/api/e-sheet/route.ts) using
+[`lib/esheet/generate.ts`](lib/esheet/generate.ts). Nothing is stored.
+
+- OMR bubbles use the font `lib/esheet/assets/omr-bubbles.ttf` (123Testing). Its embedding
+  permission allows it inside PDFs. It stays on the server and is not published as a web font.
+- Fixed Urdu text is pre-rendered artwork in `lib/esheet/assets/urdu/`. Urdu typed by users
+  (institute name, address) is drawn in the browser, because PDF libraries cannot join Urdu letters.
+- Options (MCQs, short and long questions) and their limits are in
+  [`lib/esheet/options.ts`](lib/esheet/options.ts).
+- Output is PDF only, so circles and lines print in exactly the right place on every printer.
 
 ## Deploy on Vercel
 

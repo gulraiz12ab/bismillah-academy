@@ -9,6 +9,7 @@ const programmes = [
   { href: "/test-series", label: "Test Series", note: "3,500+ institutions" },
   { href: "/forces-coaching", label: "Pak Forces Coaching", note: "Military College entry" },
   { href: "/study-material", label: "Study Material", note: "MCQs and papers" },
+  { href: "/e-sheet", label: "E-Sheet Maker", note: "Free for institutions" },
 ];
 
 const institution = [

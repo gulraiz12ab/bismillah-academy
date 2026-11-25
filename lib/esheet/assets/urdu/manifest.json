@@ -1,0 +1,30 @@
+{
+  "hidayat-470": {
+    "wMm": 47.8,
+    "hMm": 61.89
+  },
+  "hidayat-1000": {
+    "wMm": 100.8,
+    "hMm": 32.78
+  },
+  "answer-line": {
+    "wMm": 79.03,
+    "hMm": 4.39
+  },
+  "warning": {
+    "wMm": 109.91,
+    "hMm": 10.28
+  },
+  "candidate": {
+    "wMm": 22.97,
+    "hMm": 6.1
+  },
+  "examiner": {
+    "wMm": 24.22,
+    "hMm": 6.1
+  },
+  "dont-write": {
+    "wMm": 120.99,
+    "hMm": 18.64
+  }
+}

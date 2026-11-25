@@ -237,6 +237,10 @@ export default function HomePage() {
                 MCQ solutions are sent on WhatsApp at {site.phoneDisplay}. Solved MCQs and chapter
                 papers are also available. <Link href="/study-material">Browse study material</Link>
               </p>
+              <p className="aside-link">
+                Need answer sheets?{" "}
+                <Link href="/e-sheet">Make a free E-Sheet with your institute&rsquo;s name</Link>
+              </p>
             </div>
           </div>
         </div>

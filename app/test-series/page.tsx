@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CtaBand, Faq, PageHero, SectionHead, Stages, Steps } from "@/components/Blocks";
 import TestPaper from "@/components/TestPaper";
 import ClassExplorer from "@/components/ClassExplorer";
@@ -90,6 +91,9 @@ export default function TestSeriesPage() {
             >
               <WhatsAppIcon /> Register for BESP
             </a>
+            <Link href="/e-sheet" className="btn btn-line">
+              Free E-Sheet Maker
+            </Link>
           </div>
         </div>
       </section>
