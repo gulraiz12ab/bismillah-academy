@@ -8,6 +8,8 @@ export const site = {
   shortName: "BEC",
   motto: "Morals, Mastery, Mission",
   formalName: "Bismillah Pak Forces Coaching & Educational Academy",
+  system: "Forces Academy & School System",
+  emis: "334120651",
   description:
     "Bismillah Educational Complex, Chak No. 223 J/B, Tehsil Bhowana, Chiniot: school from Play Group to Matric, Matric and Intermediate academy, Pak Forces coaching and the Bismillah Test Series for Punjab boards.",
   director: "Muhammad Usman Khichi",
@@ -84,6 +86,31 @@ export const testStages = [
     text: "A dated schedule for the whole session, shared in advance with subjects and chapters for every test day.",
   },
 ] as const;
+
+/** From the 2025-26 test series papers. */
+export const deen = [
+  "Darood-o-Salam is recited three times before every test.",
+  "Tarjama-tul-Quran is examined in the test series, alongside every other subject.",
+  "Science papers connect lessons to the Quran, such as how the Quran asks us to study life.",
+  "Every paper carries the line: Islam was a super-power, Islam will be a super-power.",
+  "Islamiat and Islamic manners are taught from the earliest classes.",
+];
+
+export const dunya = [
+  "Punjab board syllabus from Play Group to 2nd Year.",
+  "Chapter, half-book, full-book and grand tests through the whole session.",
+  "Bilingual papers, with every question in English and Urdu.",
+  "Pak Forces coaching for students aiming at Military College entry.",
+];
+
+/** Steps of the Bismillah Educational Support Program (BESP), from the 2025-26 cover page. */
+export const supportProgram = [
+  { title: "Complete session plan", text: "The full year mapped out before the first lesson." },
+  { title: "Monthly test system", text: "A test every month so progress is never a guess." },
+  { title: "December test", text: "A mid-session check on everything covered so far." },
+  { title: "Grand test series", text: "Dated papers covering the syllabus stage by stage." },
+  { title: "Pre-board", text: "A full rehearsal of the board examination." },
+];
 
 export type ClassGroup = {
   id: string;

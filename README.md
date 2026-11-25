@@ -67,3 +67,4 @@ The first version was prepared from publicly available information. Please verif
 - Director's name and title
 - Phone numbers (0300-7980055, 0317-9880055), which one has WhatsApp, and email
 - The Facebook group member count shown on the home and About pages
+- The "3,500+ institutions" figure, taken from the 2025-26 test series cover page

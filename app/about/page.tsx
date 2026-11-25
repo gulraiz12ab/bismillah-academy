@@ -67,6 +67,10 @@ export default function AboutPage() {
                 <td>{site.director}</td>
               </tr>
               <tr>
+                <th scope="row">EMIS No.</th>
+                <td>{site.emis}</td>
+              </tr>
+              <tr>
                 <th scope="row">Campus</th>
                 <td>{site.address.line1}</td>
               </tr>

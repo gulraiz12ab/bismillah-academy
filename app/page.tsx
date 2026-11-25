@@ -3,8 +3,8 @@ import { ChapterHead, CtaBand, SectionHead, TextLink } from "@/components/Blocks
 import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import Logo from "@/components/Logo";
 import Photo from "@/components/Photo";
-import SampleSheet from "@/components/SampleSheet";
-import { boardClasses, schoolLevels, site, testStages, whatsappLink } from "@/lib/site";
+import TestPaper from "@/components/TestPaper";
+import { boardClasses, deen, dunya, schoolLevels, site, testStages, whatsappLink } from "@/lib/site";
 
 const chapters = [
   { no: "01", href: "#school", title: "School", text: "Play Group to Matric" },
@@ -15,10 +15,10 @@ const chapters = [
 const method = ["Concept", "Practice", "Timed paper", "Correction"];
 
 const facts = [
+  { value: "3,500+", note: "institutions across Punjab receive our test series" },
   { value: "26,000+", note: "members in our education community on Facebook" },
   { value: "PG–12", note: "Play Group to 2nd Year under one name" },
-  { value: "4", note: "stages of testing in every session" },
-  { value: "223 J/B", note: "our campus village in Tehsil Bhowana, Chiniot" },
+  { value: "3×", note: "Darood-o-Salam recited before every test" },
 ];
 
 const motto = [
@@ -40,7 +40,7 @@ const motto = [
 ];
 
 const institutionMessage =
-  "Assalam o Alaikum. I want to register my institution for the Bismillah Test Series.\nName:\nInstitution:\nCity:\nClasses:";
+  "Assalam o Alaikum. I want the Bismillah Test Series for my institution, with our name and monogram.\nName:\nInstitution:\nCity:\nClasses:";
 
 export default function HomePage() {
   return (
@@ -64,9 +64,12 @@ export default function HomePage() {
                 Mission<i>.</i>
               </span>
             </h1>
+            <p className="hero-urdu urdu" lang="ur" dir="rtl">
+              دین کے ساتھ دنیا کی تعلیم
+            </p>
             <p className="lead">
-              A school, a board academy and a Punjab-board test series under one name, in Chak
-              No. 223 J/B, Tehsil Bhowana.
+              Not just a school. An Islamic environment that teaches your child deen along with
+              dunya, from Play Group to 2nd Year, in Chak No. 223 J/B, Tehsil Bhowana.
             </p>
             <div className="btn-row">
               <Link href="/admissions" className="btn btn-primary">
@@ -201,10 +204,10 @@ export default function HomePage() {
             kicker="Test Series"
             title="Bismillah Test Series"
             urdu="ٹیسٹ سیریز"
-            text="A dated plan of papers for the whole session. Students can sit the tests, and schools, colleges and academies can run the same schedule."
+            text="A dated plan of papers for the whole session, used by more than 3,500 institutions across Punjab. Schools, colleges and academies can receive it with their own name and monogram."
           />
           <div className="chapter-grid chapter-grid-sheet">
-            <SampleSheet />
+            <TestPaper />
             <div>
               <ol className="stage-list">
                 {testStages.map((s, i) => (
@@ -231,8 +234,8 @@ export default function HomePage() {
                 </Link>
               </div>
               <p className="aside-link">
-                Solved MCQs and chapter papers are also available.{" "}
-                <Link href="/study-material">Browse study material</Link>
+                MCQ solutions are sent on WhatsApp at {site.phoneDisplay}. Solved MCQs and chapter
+                papers are also available. <Link href="/study-material">Browse study material</Link>
               </p>
             </div>
           </div>
@@ -251,14 +254,50 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* ---------- Motto ---------- */}
-      <section className="section">
+      {/* ---------- Deen and dunya ---------- */}
+      <section className="section deen">
         <div className="wrap">
-          <SectionHead
-            label="Our motto"
-            title="Three words on every badge, and in every classroom"
-            text="The words around our emblem describe what we expect of students and of ourselves."
-          />
+          <header className="deen-head">
+            <p className="label">More than a school</p>
+            <h2>An Islamic culture that teaches your child deen along with dunya</h2>
+            <p className="deen-head-urdu urdu" lang="ur" dir="rtl">
+              دین کے ساتھ دنیا بھی
+            </p>
+          </header>
+
+          <div className="deen-grid">
+            <div className="deen-col">
+              <p className="deen-word">
+                <span className="urdu" lang="ur" dir="rtl">
+                  دین
+                </span>
+                <span>Deen</span>
+              </p>
+              <ul>
+                {deen.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="deen-join" aria-hidden="true">
+              <Logo size={112} decorative />
+            </div>
+            <div className="deen-col">
+              <p className="deen-word">
+                <span className="urdu" lang="ur" dir="rtl">
+                  دنیا
+                </span>
+                <span>Dunya</span>
+              </p>
+              <ul>
+                {dunya.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <p className="motto-intro">The three words around our emblem</p>
           <ol className="motto">
             {motto.map((m, i) => (
               <li key={m.word}>
