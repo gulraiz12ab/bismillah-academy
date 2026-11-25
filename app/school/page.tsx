@@ -2,46 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, Faq, PageHero, SectionHead, Steps } from "@/components/Blocks";
 import { ArrowIcon } from "@/components/Icons";
+import { schoolLevels as levels } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "School System",
   description: "School classes from Play Group to Matric at Bismillah Educational Complex, Bhowana.",
 };
 
-const levels = [
-  {
-    name: "Early Years",
-    classes: "Play Group, Nursery, Prep",
-    focus: "Letters, numbers, speaking with confidence, daily duas and good habits.",
-  },
-  {
-    name: "Primary",
-    classes: "Class 1 to 5",
-    focus: "Reading and handwriting in Urdu and English, sound arithmetic, Islamiat.",
-  },
-  {
-    name: "Middle",
-    classes: "Class 6 to 8",
-    focus: "Stronger Mathematics and Science, written answers, forces entry preparation.",
-  },
-  {
-    name: "Matric",
-    classes: "Class 9 and 10",
-    focus: "Punjab board syllabus with chapter tests and the grand test series.",
-  },
-];
-
 export default function SchoolPage() {
   return (
     <>
       <PageHero
         crumb="School"
+        photo="school"
         title="School System"
         urdu="اسکول سسٹم"
         lead="A steady path from a child's first classroom to the Matric board examination."
       >
         <div className="btn-row">
-          <Link href="/admissions" className="btn btn-gold">
+          <Link href="/admissions" className="btn btn-primary">
             Admission enquiry <ArrowIcon />
           </Link>
         </div>
@@ -73,7 +52,7 @@ export default function SchoolPage() {
         </div>
       </section>
 
-      <section className="section section-ivory">
+      <section className="section section-stone">
         <div className="wrap split">
           <div>
             <p className="label">Through the year</p>

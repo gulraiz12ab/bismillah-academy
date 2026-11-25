@@ -21,6 +21,7 @@ export default function ForcesPage() {
     <>
       <PageHero
         crumb="Forces Coaching"
+        photo="forces"
         title="Pak Forces Coaching"
         urdu="پاک فورسز کوچنگ"
         lead="For students who want to enter a Military College and serve Pakistan. Preparation starts in the middle classes."
@@ -40,7 +41,7 @@ export default function ForcesPage() {
         </div>
       </section>
 
-      <section className="section section-navy">
+      <section className="section section-dark">
         <div className="wrap split">
           <div>
             <p className="label">The route</p>

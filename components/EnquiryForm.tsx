@@ -100,7 +100,7 @@ export default function EnquiryForm() {
       </label>
 
       <div className="wide form-foot">
-        <button type="submit" className="btn btn-maroon">
+        <button type="submit" className="btn btn-dark">
           <WhatsAppIcon /> Continue to WhatsApp
         </button>
         {sentLink && (

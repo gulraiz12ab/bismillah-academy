@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { nav, site, whatsappLink } from "@/lib/site";
-import Crest from "./Crest";
 import { FacebookIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
+import Logo from "./Logo";
 
 export default function Footer() {
   return (
@@ -9,12 +9,10 @@ export default function Footer() {
       <footer className="footer">
         <div className="wrap footer-grid">
           <div className="footer-intro">
-            <Crest size={56} />
-            <p className="footer-name">{site.fullName}</p>
+            <Logo size={92} decorative />
+            <p className="footer-name">{site.name}</p>
+            <p className="footer-motto">{site.motto}</p>
             <p>{site.formalName}</p>
-            <p className="urdu" lang="ur" dir="rtl">
-              رَبِّ زِدْنِي عِلْمًا
-            </p>
           </div>
 
           <div>
@@ -52,6 +50,9 @@ export default function Footer() {
                 <a href={`tel:${site.phoneIntl}`}>{site.phoneDisplay}</a>
               </li>
               <li>
+                <a href={`tel:${site.phone2Intl}`}>{site.phone2Display}</a>
+              </li>
+              <li>
                 <a className="break" href={`mailto:${site.email}`}>
                   {site.email}
                 </a>
@@ -71,7 +72,7 @@ export default function Footer() {
         </div>
         <div className="wrap footer-base">
           <span>
-            © {new Date().getFullYear()} {site.fullName}
+            © {new Date().getFullYear()} {site.name}
           </span>
           <a href={site.facebookGroup} target="_blank" rel="noopener noreferrer">
             <FacebookIcon width={16} height={16} /> Join our community
@@ -84,7 +85,7 @@ export default function Footer() {
           <PhoneIcon /> Call
         </a>
         <a
-          href={whatsappLink("Assalam o Alaikum. I would like information about Bismillah Academy.")}
+          href={whatsappLink("Assalam o Alaikum. I would like information about Bismillah Educational Complex.")}
           target="_blank"
           rel="noopener noreferrer"
         >

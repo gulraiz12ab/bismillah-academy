@@ -18,13 +18,14 @@ export default function TestSeriesPage() {
     <>
       <PageHero
         crumb="Test Series"
+        photo="exam"
         title="Bismillah Test Series"
         urdu="بسم اللہ ٹیسٹ سیریز"
         lead="A planned sequence of papers for Punjab board students. Join as a single student or bring your whole school or academy."
       >
         <div className="btn-row">
           <a
-            className="btn btn-gold"
+            className="btn btn-primary"
             href={whatsappLink(joinMessage)}
             target="_blank"
             rel="noopener noreferrer"
@@ -34,7 +35,7 @@ export default function TestSeriesPage() {
         </div>
       </PageHero>
 
-      <section className="section section-navy">
+      <section className="section section-dark">
         <div className="wrap">
           <SectionHead label="Structure" title="Four stages across the session" />
           <Stages />
@@ -52,7 +53,7 @@ export default function TestSeriesPage() {
         </div>
       </section>
 
-      <section className="section section-ivory">
+      <section className="section section-stone">
         <div className="wrap split">
           <div>
             <p className="label">Joining</p>

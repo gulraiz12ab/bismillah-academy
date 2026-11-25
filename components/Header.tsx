@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/site";
-import Crest from "./Crest";
 import { MailIcon, PhoneIcon, PinIcon } from "./Icons";
+import Logo from "./Logo";
 
 export default function Header() {
   const pathname = usePathname();
@@ -30,25 +30,27 @@ export default function Header() {
         <div className="wrap utility-row">
           <span className="utility-item">
             <PinIcon width={15} height={15} />
-            {site.address.line1}, Bhowana, Chiniot
+            {site.address.line1}, Tehsil Bhowana, Chiniot
           </span>
           <span className="utility-links">
             <a className="utility-item" href={`mailto:${site.email}`}>
               <MailIcon width={15} height={15} />
               {site.email}
             </a>
-            <a className="utility-item" href={`tel:${site.phoneIntl}`}>
+            <span className="utility-item">
               <PhoneIcon width={15} height={15} />
-              {site.phoneDisplay}
-            </a>
+              <a href={`tel:${site.phoneIntl}`}>{site.phoneDisplay}</a>
+              <span aria-hidden="true">/</span>
+              <a href={`tel:${site.phone2Intl}`}>{site.phone2Display}</a>
+            </span>
           </span>
         </div>
       </div>
 
       <header className="masthead">
         <div className="wrap masthead-row">
-          <Link href="/" className="brand">
-            <Crest size={40} />
+          <Link href="/" className="brand" aria-label={`${site.name}, home`}>
+            <Logo size={58} priority decorative />
             <span className="brand-text">
               <strong>Bismillah</strong>
               <small>Educational Complex</small>
@@ -69,7 +71,7 @@ export default function Header() {
                 </li>
               ))}
             </ul>
-            <Link href="/admissions" className="btn btn-maroon nav-cta">
+            <Link href="/admissions" className="btn btn-primary nav-cta">
               Admissions
             </Link>
           </nav>

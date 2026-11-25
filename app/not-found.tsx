@@ -10,7 +10,7 @@ export default function NotFound() {
       lead="The address may have been typed incorrectly, or the page has moved."
     >
       <div className="btn-row">
-        <Link href="/" className="btn btn-gold">
+        <Link href="/" className="btn btn-primary">
           Return to the home page
         </Link>
       </div>

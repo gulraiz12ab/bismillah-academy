@@ -39,16 +39,21 @@ npm start
 Phone, email, address, director name, classes, subjects and study material are all in
 [`lib/site.ts`](lib/site.ts). Page text is inside each folder in `app/`.
 
-Colours are defined at the top of [`app/globals.css`](app/globals.css).
+Colours are defined at the top of [`app/globals.css`](app/globals.css) and come from the
+official emblem (`public/brand/logo.png`): black, yellow `#fbc604` and crimson `#a01242`.
 
-The crest in `components/Crest.tsx` and `app/icon.svg` is a placeholder. Replace both when the
-official logo is available.
+## Photos
+
+Photo slots are listed in [`lib/images.ts`](lib/images.ts). Save an image in `public/images/`
+with the matching name and it replaces the placeholder. Prompts for every image are in
+[`IMAGE-PROMPTS.md`](IMAGE-PROMPTS.md). In `npm run dev` each placeholder shows the file name it
+is waiting for.
 
 ## Deploy on Vercel
 
 1. Sign in at vercel.com with GitHub.
 2. Choose **Add New, Project** and import this repository.
-3. Keep the detected **Next.js** settings and press **Deploy**.
+3. Press **Deploy**. `vercel.json` already tells Vercel this is a Next.js project.
 
 ## Details to confirm with the academy
 
@@ -60,5 +65,5 @@ The first version was prepared from publicly available information. Please verif
 - Teaching and test-taking method described on the Academy, School and Test Series pages
 - Forces coaching subjects and the classes accepted
 - Director's name and title
-- Phone, WhatsApp and email
+- Phone numbers (0300-7980055, 0317-9880055), which one has WhatsApp, and email
 - The Facebook group member count shown on the home and About pages

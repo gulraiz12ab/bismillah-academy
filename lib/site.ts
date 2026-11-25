@@ -1,18 +1,20 @@
 /**
- * Every fact about the academy lives in this file.
+ * Every fact about the institution lives in this file.
  * Change a phone number, address or class list here and the whole site follows.
  */
 
 export const site = {
-  name: "Bismillah Academy",
-  fullName: "Bismillah Educational Complex",
-  tagline: "School System, Forces Academy and Test Series",
+  name: "Bismillah Educational Complex",
+  shortName: "BEC",
+  motto: "Morals, Mastery, Mission",
   formalName: "Bismillah Pak Forces Coaching & Educational Academy",
   description:
-    "Bismillah Educational Complex, Chak No. 223 J/B, Bhowana (Chiniot): school classes, academy coaching, Pak Forces admission preparation and a chapter-wise test series for Punjab boards.",
+    "Bismillah Educational Complex, Chak No. 223 J/B, Tehsil Bhowana, Chiniot: school from Play Group to Matric, Matric and Intermediate academy, Pak Forces coaching and the Bismillah Test Series for Punjab boards.",
   director: "Muhammad Usman Khichi",
   phoneDisplay: "0300-7980055",
   phoneIntl: "+923007980055",
+  phone2Display: "0317-9880055",
+  phone2Intl: "+923179880055",
   whatsappNumber: "923007980055",
   email: "bismillahacademy223@gmail.com",
   address: {
@@ -41,34 +43,26 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export const programmes = [
+export const schoolLevels = [
   {
-    href: "/school",
-    title: "School System",
-    urdu: "اسکول",
-    range: "Play Group to Matric",
-    text: "Early years through the board classes, with regular written tests and holiday work packs so that study does not stop when school closes.",
+    name: "Early Years",
+    classes: "Play Group, Nursery, Prep",
+    focus: "Letters, numbers, speaking with confidence, daily duas and good habits.",
   },
   {
-    href: "/academy",
-    title: "Board Academy",
-    urdu: "اکیڈمی",
-    range: "Class 9 to 12",
-    text: "Coaching for Matric and Intermediate students of the Punjab boards, built around the textbook, solved MCQs and timed papers.",
+    name: "Primary",
+    classes: "Class 1 to 5",
+    focus: "Reading and handwriting in Urdu and English, sound arithmetic, Islamiat.",
   },
   {
-    href: "/test-series",
-    title: "Test Series",
-    urdu: "ٹیسٹ سیریز",
-    range: "Students and institutions",
-    text: "Chapter-wise, half-book, full-book and grand tests. Schools, colleges, academies and coaching centres can join the same schedule.",
+    name: "Middle",
+    classes: "Class 6 to 8",
+    focus: "Stronger Mathematics and Science, written answers, forces entry preparation.",
   },
   {
-    href: "/forces-coaching",
-    title: "Pak Forces Coaching",
-    urdu: "پاک فورسز",
-    range: "Military College entry",
-    text: "Preparation for Military College admission tests, with subject-wise solved MCQs for the middle classes.",
+    name: "Matric",
+    classes: "Class 9 and 10",
+    focus: "Punjab board syllabus with chapter tests and the grand test series.",
   },
 ] as const;
 

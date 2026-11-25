@@ -5,7 +5,7 @@ import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact ${site.fullName}: ${site.phoneDisplay}, ${site.address.line1}, Bhowana, Chiniot.`,
+  description: `Contact ${site.name}: ${site.phoneDisplay}, ${site.address.line1}, Bhowana, Chiniot.`,
 };
 
 const channels = [
@@ -13,6 +13,12 @@ const channels = [
     label: "Phone",
     value: site.phoneDisplay,
     href: `tel:${site.phoneIntl}`,
+    Icon: PhoneIcon,
+  },
+  {
+    label: "Phone (second line)",
+    value: site.phone2Display,
+    href: `tel:${site.phone2Intl}`,
     Icon: PhoneIcon,
   },
   {
@@ -72,7 +78,7 @@ export default function ContactPage() {
             <PinIcon width={34} height={34} />
             <h2>Campus address</h2>
             <address>
-              {site.fullName}
+              {site.name}
               <br />
               {site.address.line1}
               <br />
@@ -81,7 +87,7 @@ export default function ContactPage() {
               {site.address.line3}
             </address>
             <a
-              className="btn btn-gold"
+              className="btn btn-primary"
               href={site.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"

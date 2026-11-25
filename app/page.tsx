@@ -1,46 +1,245 @@
 import Link from "next/link";
-import { CtaBand, SectionHead, Stages, TextLink } from "@/components/Blocks";
-import ClassExplorer from "@/components/ClassExplorer";
-import { ArrowIcon, WhatsAppIcon } from "@/components/Icons";
+import { ChapterHead, CtaBand, SectionHead, TextLink } from "@/components/Blocks";
+import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
+import Logo from "@/components/Logo";
+import Photo from "@/components/Photo";
 import SampleSheet from "@/components/SampleSheet";
-import { materials, programmes, site, whatsappLink } from "@/lib/site";
+import { boardClasses, schoolLevels, site, testStages, whatsappLink } from "@/lib/site";
+
+const chapters = [
+  { no: "01", href: "#school", title: "School", text: "Play Group to Matric" },
+  { no: "02", href: "#academy", title: "Academy", text: "Class 9 to 2nd Year" },
+  { no: "03", href: "#test-series", title: "Test Series", text: "For students and institutions" },
+];
+
+const method = ["Concept", "Practice", "Timed paper", "Correction"];
 
 const facts = [
-  { value: "Play Group", note: "to 2nd Year, with school and academy classes" },
-  { value: "4 stages", note: "of testing, from single chapters to grand tests" },
-  { value: "26,000+", note: "members in our Facebook education group" },
+  { value: "26,000+", note: "members in our education community on Facebook" },
+  { value: "PG–12", note: "Play Group to 2nd Year under one name" },
+  { value: "4", note: "stages of testing in every session" },
   { value: "223 J/B", note: "our campus village in Tehsil Bhowana, Chiniot" },
 ];
+
+const motto = [
+  {
+    word: "Morals",
+    urdu: "اخلاق",
+    text: "Every test opens with Darood-o-Salam. Respect for teachers, parents and classmates is expected before marks are counted.",
+  },
+  {
+    word: "Mastery",
+    urdu: "مہارت",
+    text: "Chapters are taught from the textbook and checked on paper, again and again, until the board paper holds no surprises.",
+  },
+  {
+    word: "Mission",
+    urdu: "مشن",
+    text: "Sound schooling within reach of village families, and a route to the Pak Forces for students who want to serve.",
+  },
+];
+
+const institutionMessage =
+  "Assalam o Alaikum. I want to register my institution for the Bismillah Test Series.\nName:\nInstitution:\nCity:\nClasses:";
 
 export default function HomePage() {
   return (
     <>
+      {/* ---------- Hero ---------- */}
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="bismillah" lang="ar" dir="rtl">
               بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
             </p>
-            <h1>
-              Learn it well. <em>Then prove it on paper.</em>
+            <p className="label">Bismillah Educational Complex, Chiniot</p>
+            <h1 className="motto-title">
+              <span>
+                Morals<i>.</i>
+              </span>
+              <span>
+                Mastery<i>.</i>
+              </span>
+              <span>
+                Mission<i>.</i>
+              </span>
             </h1>
             <p className="lead">
-              {site.fullName} brings school classes, board coaching, Pak Forces preparation and a
-              structured test series together in Bhowana, Chiniot.
+              A school, a board academy and a Punjab-board test series under one name, in Chak
+              No. 223 J/B, Tehsil Bhowana.
             </p>
             <div className="btn-row">
-              <Link href="/admissions" className="btn btn-gold">
+              <Link href="/admissions" className="btn btn-primary">
                 Apply for admission <ArrowIcon />
               </Link>
-              <Link href="/test-series" className="btn btn-line-light">
-                See the test series
-              </Link>
+              <a href={`tel:${site.phoneIntl}`} className="btn btn-line-light">
+                <PhoneIcon /> {site.phoneDisplay}
+              </a>
             </div>
           </div>
-          <SampleSheet />
+
+          <div className="hero-media">
+            <Photo name="hero" priority sizes="(max-width: 980px) 100vw, 480px" />
+            <div className="hero-badge">
+              <Logo size={132} priority />
+            </div>
+          </div>
+        </div>
+
+        <nav className="wrap chapters" aria-label="Sections on this page">
+          {chapters.map((c) => (
+            <a key={c.href} href={c.href}>
+              <span className="chapters-no">{c.no}</span>
+              <span className="chapters-text">
+                <strong>{c.title}</strong>
+                <small>{c.text}</small>
+              </span>
+              <ArrowIcon className="chapters-arrow" />
+            </a>
+          ))}
+        </nav>
+      </section>
+
+      {/* ---------- 01 School ---------- */}
+      <section id="school" className="section chapter">
+        <div className="wrap">
+          <ChapterHead
+            no="01"
+            kicker="School"
+            title="Bismillah School System"
+            urdu="اسکول"
+            text="From a child's first classroom to the Matric board examination, with one continuous record of progress."
+          />
+          <div className="chapter-grid">
+            <Photo name="school" sizes="(max-width: 980px) 100vw, 600px" />
+            <div>
+              <ol className="levels">
+                {schoolLevels.map((level) => (
+                  <li key={level.name}>
+                    <h3>{level.name}</h3>
+                    <span className="levels-classes">{level.classes}</span>
+                    <p>{level.focus}</p>
+                  </li>
+                ))}
+              </ol>
+              <div className="btn-row">
+                <Link href="/admissions" className="btn btn-dark">
+                  School admission <ArrowIcon />
+                </Link>
+                <TextLink href="/school">The school in detail</TextLink>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
+      {/* ---------- 02 Academy ---------- */}
+      <section id="academy" className="section section-stone chapter">
+        <div className="wrap">
+          <ChapterHead
+            no="02"
+            kicker="Academy"
+            title="Board Academy for Matric and Intermediate"
+            urdu="اکیڈمی"
+            text="Coaching for Punjab board students, built around the textbook, solved MCQs and timed papers."
+          />
+          <div className="chapter-grid">
+            <div>
+              <ul className="class-cards">
+                {boardClasses.map((c) => (
+                  <li key={c.id}>
+                    <Link href="/academy">
+                      <strong>{c.label}</strong>
+                      <small>{c.level}</small>
+                      <span>{c.subjects.length} subjects</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <ol className="method" aria-label="How a chapter is taught">
+                {method.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ol>
+              <div className="btn-row">
+                <a
+                  className="btn btn-dark"
+                  href={whatsappLink("Assalam o Alaikum. I want to join academy coaching. Class:")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon /> Reserve a seat
+                </a>
+                <TextLink href="/academy">Subjects by class</TextLink>
+              </div>
+            </div>
+            <Photo name="academy" sizes="(max-width: 980px) 100vw, 600px" />
+          </div>
+
+          <Link href="/forces-coaching" className="forces-card">
+            <Photo name="forces" ratio={false} sizes="(max-width: 980px) 100vw, 560px" />
+            <div className="forces-body">
+              <p className="label">Also at the academy</p>
+              <h3>Pak Forces Coaching</h3>
+              <p>
+                Preparation for Military College admission tests, with subject-wise solved MCQs for
+                the middle classes.
+              </p>
+              <span className="forces-more">
+                Read about forces coaching <ArrowIcon />
+              </span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* ---------- 03 Test Series ---------- */}
+      <section id="test-series" className="section section-dark chapter">
+        <div className="wrap">
+          <ChapterHead
+            no="03"
+            kicker="Test Series"
+            title="Bismillah Test Series"
+            urdu="ٹیسٹ سیریز"
+            text="A dated plan of papers for the whole session. Students can sit the tests, and schools, colleges and academies can run the same schedule."
+          />
+          <div className="chapter-grid chapter-grid-sheet">
+            <SampleSheet />
+            <div>
+              <ol className="stage-list">
+                {testStages.map((s, i) => (
+                  <li key={s.title}>
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3>{s.title}</h3>
+                      <p>{s.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="btn-row">
+                <a
+                  className="btn btn-primary"
+                  href={whatsappLink(institutionMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon /> Register your institution
+                </a>
+                <Link href="/test-series" className="btn btn-line-light">
+                  How the series works
+                </Link>
+              </div>
+              <p className="aside-link">
+                Solved MCQs and chapter papers are also available.{" "}
+                <Link href="/study-material">Browse study material</Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Facts ---------- */}
       <section className="facts" aria-label="At a glance">
         <ul className="wrap">
           {facts.map((f) => (
@@ -52,109 +251,39 @@ export default function HomePage() {
         </ul>
       </section>
 
+      {/* ---------- Motto ---------- */}
       <section className="section">
         <div className="wrap">
           <SectionHead
-            label="What we offer"
-            title="One institution, four ways to study with us"
-            text="Choose the section that matches the student. Each one is explained on its own page."
+            label="Our motto"
+            title="Three words on every badge, and in every classroom"
+            text="The words around our emblem describe what we expect of students and of ourselves."
           />
-          <ul className="programmes">
-            {programmes.map((p) => (
-              <li key={p.href}>
-                <Link href={p.href}>
-                  <span className="programme-urdu urdu" lang="ur" dir="rtl">
-                    {p.urdu}
-                  </span>
-                  <span className="programme-name">
-                    <h3>{p.title}</h3>
-                    <small>{p.range}</small>
-                  </span>
-                  <p>{p.text}</p>
-                  <span className="programme-go">
-                    <ArrowIcon width={22} height={22} />
-                  </span>
-                </Link>
+          <ol className="motto">
+            {motto.map((m, i) => (
+              <li key={m.word}>
+                <span className="motto-index">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{m.word}</h3>
+                <p className="motto-urdu urdu" lang="ur" dir="rtl">
+                  {m.urdu}
+                </p>
+                <p>{m.text}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
-      <section className="section section-navy">
+      {/* ---------- Gallery ---------- */}
+      <section className="section section-stone">
         <div className="wrap">
-          <SectionHead
-            label="Bismillah Test Series"
-            title="Four stages of testing before the board paper"
-            text="Each stage asks more of the student than the one before it. Teachers see weak chapters early, while there is still time to repair them."
-          />
-          <Stages />
-          <div className="btn-row">
-            <Link href="/test-series" className="btn btn-gold">
-              How to join <ArrowIcon />
-            </Link>
+          <SectionHead label="Life at BEC" title="A year on campus" />
+          <div className="gallery">
+            <Photo name="assembly" ratio={false} className="g-a" caption="Morning assembly" sizes="(max-width: 720px) 100vw, 520px" />
+            <Photo name="results" ratio={false} className="g-b" caption="Result day" sizes="(max-width: 720px) 50vw, 340px" />
+            <Photo name="sports" ratio={false} className="g-c" caption="Sports" sizes="(max-width: 720px) 50vw, 340px" />
+            <Photo name="parents" ratio={false} className="g-d" caption="Parent meetings" sizes="(max-width: 720px) 100vw, 680px" />
           </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <SectionHead
-            label="Matric and Intermediate"
-            title="Find your class"
-            text="Papers and coaching follow the textbooks of the Punjab boards."
-          />
-          <ClassExplorer purpose="coaching" />
-        </div>
-      </section>
-
-      <section className="section section-ivory">
-        <div className="wrap split">
-          <div>
-            <p className="label">For schools and academies</p>
-            <h2>Run our test schedule in your own institution</h2>
-            <p>
-              Schools, colleges, academies and coaching centres can join the Bismillah Test Series.
-              Teachers send a short introduction on WhatsApp and are added to the official group.
-            </p>
-            <div className="btn-row">
-              <a
-                className="btn btn-maroon"
-                href={whatsappLink(
-                  "Assalam o Alaikum. I want to join the Bismillah Test Series.\nName:\nInstitution:\nCity:\nClasses:",
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon /> Send your introduction
-              </a>
-            </div>
-          </div>
-          <div className="shelf">
-            <p className="shelf-title">Study material</p>
-            <ul>
-              {materials.slice(0, 5).map((m) => (
-                <li key={m.title}>{m.title}</li>
-              ))}
-            </ul>
-            <TextLink href="/study-material">Browse all material</TextLink>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap quote">
-          <p className="quote-urdu urdu" lang="ur" dir="rtl">
-            ہر امتحان سے پہلے درود و سلام
-          </p>
-          <blockquote>
-            Students are asked to recite Darood-o-Salam before they begin a test. Study here starts
-            with good manners and the name of Allah.
-          </blockquote>
-          <p className="quote-by">
-            A Bismillah Educational Project of Pakistan, led by {site.director}
-          </p>
-          <TextLink href="/about">About the academy</TextLink>
         </div>
       </section>
 

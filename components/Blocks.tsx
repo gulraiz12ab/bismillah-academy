@@ -1,39 +1,81 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { ImageKey } from "@/lib/images";
 import { site, testStages, whatsappLink } from "@/lib/site";
 import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
+import Photo from "./Photo";
 
 export function PageHero({
   title,
   urdu,
   lead,
   crumb,
+  photo,
   children,
 }: {
   title: string;
   urdu: string;
   lead: string;
   crumb: string;
+  photo?: ImageKey;
   children?: ReactNode;
 }) {
   return (
-    <section className="page-hero">
-      <div className="wrap page-hero-grid">
-        <div>
-          <p className="crumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            {crumb}
+    <>
+      <section className={photo ? "page-hero has-photo" : "page-hero"}>
+        <div className="wrap page-hero-grid">
+          <div>
+            <p className="crumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              {crumb}
+            </p>
+            <h1>{title}</h1>
+            <p className="lead">{lead}</p>
+            {children}
+          </div>
+          <p className="page-hero-urdu urdu" lang="ur" dir="rtl">
+            {urdu}
           </p>
-          <h1>{title}</h1>
-          <p className="lead">{lead}</p>
-          {children}
         </div>
-        <p className="page-hero-urdu urdu" lang="ur" dir="rtl">
-          {urdu}
-        </p>
+      </section>
+      {photo && (
+        <div className="wrap photo-band">
+          <Photo name={photo} ratio={false} priority sizes="(max-width: 1280px) 100vw, 1200px" />
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Numbered heading for the School, Academy and Test Series chapters. */
+export function ChapterHead({
+  no,
+  kicker,
+  title,
+  urdu,
+  text,
+}: {
+  no: string;
+  kicker: string;
+  title: string;
+  urdu: string;
+  text: string;
+}) {
+  return (
+    <header className="chapter-head">
+      <span className="chapter-no" aria-hidden="true">
+        {no}
+      </span>
+      <div>
+        <p className="label">{kicker}</p>
+        <h2>{title}</h2>
+        <p className="chapter-text">{text}</p>
       </div>
-    </section>
+      <p className="chapter-urdu urdu" lang="ur" dir="rtl">
+        {urdu}
+      </p>
+    </header>
   );
 }
 
@@ -110,9 +152,9 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
 }
 
 export function CtaBand({
-  title = "Speak to the academy",
+  title = "Speak to the office",
   text = "Ask about admission, classes, fees or joining the test series. A message on WhatsApp is the quickest way.",
-  message = "Assalam o Alaikum. I would like information about Bismillah Academy.",
+  message = "Assalam o Alaikum. I would like information about Bismillah Educational Complex.",
 }: {
   title?: string;
   text?: string;
@@ -125,18 +167,21 @@ export function CtaBand({
           <h2>{title}</h2>
           <p>{text}</p>
         </div>
-        <div className="btn-row">
+        <div className="cta-actions">
           <a
-            className="btn btn-gold"
+            className="btn btn-dark"
             href={whatsappLink(message)}
             target="_blank"
             rel="noopener noreferrer"
           >
             <WhatsAppIcon /> Message on WhatsApp
           </a>
-          <a className="btn btn-line-light" href={`tel:${site.phoneIntl}`}>
-            <PhoneIcon /> {site.phoneDisplay}
-          </a>
+          <p className="cta-phones">
+            <PhoneIcon width={18} height={18} />
+            <a href={`tel:${site.phoneIntl}`}>{site.phoneDisplay}</a>
+            <span aria-hidden="true">/</span>
+            <a href={`tel:${site.phone2Intl}`}>{site.phone2Display}</a>
+          </p>
         </div>
       </div>
     </section>

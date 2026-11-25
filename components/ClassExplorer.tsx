@@ -51,7 +51,7 @@ export default function ClassExplorer({ purpose }: { purpose: "series" | "coachi
             registering.
           </p>
           <a
-            className="btn btn-maroon"
+            className="btn btn-dark"
             href={whatsappLink(
               `Assalam o Alaikum. Please send details of ${subject} for ${group.label}.`,
             )}

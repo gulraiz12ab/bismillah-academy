@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.fullName}, Chak No. 223 J/B, Bhowana, Chiniot.`,
+  description: `About ${site.name}, Chak No. 223 J/B, Bhowana, Chiniot.`,
 };
 
 const principles = [
@@ -31,6 +31,7 @@ export default function AboutPage() {
     <>
       <PageHero
         crumb="About"
+        photo="campus"
         title="A village institution with a province-wide readership"
         urdu="ہمارا تعارف"
         lead="From Chak No. 223 J/B in Tehsil Bhowana, our school and academy serve local families, while our test papers travel to students and teachers elsewhere in Punjab."
@@ -41,7 +42,7 @@ export default function AboutPage() {
           <div className="prose">
             <h2>Who we are</h2>
             <p>
-              {site.fullName} is also known as the {site.formalName}. It is part of the Bismillah
+              {site.name} is also known as the {site.formalName}. It is part of the Bismillah
               Educational Project of Pakistan led by {site.director}.
             </p>
             <p>
@@ -59,7 +60,7 @@ export default function AboutPage() {
             <tbody>
               <tr>
                 <th scope="row">Name</th>
-                <td>{site.fullName}</td>
+                <td>{site.name}</td>
               </tr>
               <tr>
                 <th scope="row">Director</th>
@@ -81,6 +82,8 @@ export default function AboutPage() {
                 <th scope="row">Phone</th>
                 <td>
                   <a href={`tel:${site.phoneIntl}`}>{site.phoneDisplay}</a>
+                  <br />
+                  <a href={`tel:${site.phone2Intl}`}>{site.phone2Display}</a>
                 </td>
               </tr>
             </tbody>
@@ -88,7 +91,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section-ivory">
+      <section className="section section-stone">
         <div className="wrap">
           <SectionHead label="What we hold to" title="Four commitments to every student" />
           <ul className="principles">
@@ -102,7 +105,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand title="Visit us in Chak No. 223 J/B" />
+      <CtaBand title="Visit us in Chak No. 223 J/B"
+        text="Ask about admission, classes, fees or the test series, and call before you travel." />
     </>
   );
 }

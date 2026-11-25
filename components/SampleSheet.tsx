@@ -1,3 +1,5 @@
+import Logo from "./Logo";
+
 const rows = [1, 2, 3, 4, 5, 6];
 const marked = [1, 3, 0, 2, 1, 3];
 const options = ["A", "B", "C", "D"];
@@ -5,14 +7,17 @@ const options = ["A", "B", "C", "D"];
 /** Decorative answer sheet that shows what a test day looks like. */
 export default function SampleSheet() {
   return (
-    <figure className="sheet-stack" aria-label="Illustration of a test series answer sheet">
+    <figure className="sheet-stack" aria-label="Illustration of a Bismillah Test Series answer sheet">
       <div className="sheet sheet-back" aria-hidden="true" />
       <div className="sheet" aria-hidden="true">
         <div className="sheet-head">
-          <p className="urdu" lang="ur" dir="rtl">
-            بسم اللہ ٹیسٹ سیریز
-          </p>
-          <p className="sheet-title">Objective Answer Sheet</p>
+          <Logo size={46} decorative />
+          <div>
+            <p className="urdu" lang="ur" dir="rtl">
+              بسم اللہ ٹیسٹ سیریز
+            </p>
+            <p className="sheet-title">Objective Answer Sheet</p>
+          </div>
         </div>
         <dl className="sheet-fields">
           <div>

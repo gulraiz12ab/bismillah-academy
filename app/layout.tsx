@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Newsreader, Noto_Nastaliq_Urdu, Public_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -14,6 +15,16 @@ const serif = Newsreader({
   display: "swap",
 });
 const sans = Public_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+/* Condensed capitals, matching the lettering on the emblem */
+const cond = localFont({
+  src: [
+    { path: "./fonts/barlow-condensed-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/barlow-condensed-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/barlow-condensed-latin-700-normal.woff2", weight: "700" },
+  ],
+  variable: "--font-cond",
+  display: "swap",
+});
 const urdu = Noto_Nastaliq_Urdu({
   subsets: ["arabic"],
   weight: ["400", "700"],
@@ -49,19 +60,20 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_PK",
-    siteName: site.fullName,
+    siteName: site.name,
     description: site.description,
   },
 };
 
-export const viewport: Viewport = { themeColor: "#0d1a33" };
+export const viewport: Viewport = { themeColor: "#0c0c0d" };
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  name: site.fullName,
-  alternateName: [site.name, site.formalName],
-  telephone: site.phoneIntl,
+  name: site.name,
+  alternateName: ["Bismillah Academy", site.shortName, site.formalName],
+  slogan: site.motto,
+  telephone: [site.phoneIntl, site.phone2Intl],
   email: site.email,
   address: {
     "@type": "PostalAddress",
@@ -77,7 +89,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${sans.variable} ${urdu.variable} ${arabic.variable}`}
+      className={`${serif.variable} ${sans.variable} ${cond.variable} ${urdu.variable} ${arabic.variable}`}
     >
       <body>
         <a href="#main" className="skip">

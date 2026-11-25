@@ -12,6 +12,7 @@ export default function AcademyPage() {
     <>
       <PageHero
         crumb="Academy"
+        photo="academy"
         title="Board Academy"
         urdu="اکیڈمی"
         lead="Coaching for Class 9, Class 10, 1st Year and 2nd Year students preparing for the Punjab board examinations."
@@ -27,7 +28,7 @@ export default function AcademyPage() {
         </div>
       </section>
 
-      <section className="section section-ivory">
+      <section className="section section-stone">
         <div className="wrap split">
           <div>
             <p className="label">Method</p>
